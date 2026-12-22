@@ -2,10 +2,10 @@
 
 This project examines how sovereign bond spreads move with global financial conditions. Its starting question is whether treating emerging markets as a single group obscures country-specific relationships during periods of market stress. The quarterly panel spans 2007 Q1 through 2024 Q4 and covers the United States, Japan, and the United Kingdom as advanced economies and South Korea, South Africa, and Poland as emerging markets. The merged dataset contains 432 country-quarter observations.
 
-- **Researcher** · KIM HYUNJOON, Kookmin University
+- **Researcher** · Hyunjoon Kim, Kookmin University
 - **Major** · Department of Commerce and Finance
 - **Second major** · Department of AI, Big Data & Management
-- **Faculty advisor** · LEE JUN YONG, Assistant Professor, Department of Commerce and Finance, Kookmin University
+- **Faculty advisor** · Junyoung Lee, Assistant Professor, Department of Commerce and Finance, Kookmin University
 - **Project period** · September–December 2025
 - **FINAL-reports** · [FINAL-Reports Global-Financial-Shocks-and-Sovereign-Bond-Spreads](https://drive.google.com/file/d/1ExPXc2akUSD0dnTybhAtaBukP4PXF5XD/view?usp=sharing)
 ## Main results
