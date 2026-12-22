@@ -10,19 +10,19 @@ This project examines how sovereign bond spreads move with global financial cond
 
 ## Main results
 
-| Country | V2 crisis interaction | p-value | V5 extreme VIX band (pp) | p-value |
-| --- | ---: | ---: | ---: | ---: |
-| South Korea | −0.0218 | 0.0022 | +1.6285 | 0.0042 |
-| South Africa | +0.0016 | 0.8128 | −0.3365 | 0.4659 |
-| Poland | −0.0342 | <0.001 | +0.4646 | 0.4330 |
-| Japan | — | — | +1.2084 | <0.001 |
-| United Kingdom | — | — | −0.2409 | 0.5546 |
+| Model | Main estimate | Result |
+| --- | --- | --- |
+| **V1** | Emerging-market VIX slope adjustment during crises (VIX ≥ 25) | The emerging-market group interaction is **−0.0241** ($p=0.0148$) in the country fixed-effects model. |
+| **V2** | Country-specific VIX slope adjustments during crises (VIX ≥ 25) | The interactions are **−0.0218** for South Korea ($p=0.0022$), **−0.0342** for Poland ($p<0.001$), and +0.0016 for South Africa ($p=0.813$). The fixed-effects within-$R^2$ rises from 0.260 in V1 to 0.578 in V2. |
+| **V3** | Do reserves or the current account moderate the VIX response during crises? | The interactions provide limited evidence of a buffer in this specification. The estimates are −5.78 × 10⁻⁹ for reserves ($p=0.551$) and +0.00193 for the current account ($p=0.261$), on their original scales. |
+| **V4** | Change in the VIX slope at VIX ≥ 30 in separate group models | The slope changes by **−0.0173** in advanced economies ($p=0.0102$) and **−0.1107** in emerging markets ($p=0.0127$). |
+| **V5** | Country-specific spread difference between VIX ≥ 40 and VIX < 20 | The estimated spread is **1.63 percentage points higher** in South Korea ($p=0.0042$) and **1.21 points higher** in Japan ($p<0.001$). The confidence intervals for Poland, South Africa, and the United Kingdom include zero. |
 
-The V2 interaction estimates the additional VIX slope during quarters with VIX ≥ 25 relative to the advanced-economy group. The advanced economies share the reference slope. The V5 estimate compares the spread when VIX ≥ 40 with the spread when VIX < 20. Its units are percentage points (pp).
+V1 and V2 report incremental crisis slope adjustments relative to the advanced-economy reference group. V4 estimates the slope change separately within each economy group, and V5 estimates differences in spread levels. The estimates describe conditional associations in this sample. The panel p-values warrant caution because the standard errors are clustered at the country level and the sample contains six countries.
 
-![Regression output for the selected V2 and V5 terms, showing coefficients, standard errors, test statistics, p-values, and 95% confidence intervals](figures/sovereign-spread-results.png)
+### Selected coefficient estimates
 
-Within-$R^2$ for the country fixed-effects model rises from 0.260 in V1 to 0.578 in V2 after allowing the three emerging markets to have separate interactions. In V3, the results provide limited evidence for reserves or the current account as a buffer, with interaction p-values of 0.551 and 0.261, respectively. The estimates describe conditional associations in this sample. The panel p-values warrant caution because standard errors are clustered across six countries.
+![Coefficient estimates and 95% confidence intervals for the crisis interactions in V1 and V2, the extreme VIX slope changes in V4, and the extreme VIX band in V5](figures/sovereign-spread-results.png)
 
 ## Research design
 
@@ -64,7 +64,7 @@ Open [Sovereign Bond Spreads.ipynb](Sovereign_Bond_Spreads.ipynb) in the project
 | Path | Contents |
 | --- | --- |
 | `Sovereign_Bond_Spreads.ipynb` | Preprocessing overview, diagnostics, heatmaps, and V1–V5 results |
-| `figures/` | Exported regression tables for the main results |
+| `figures/` | Coefficient plot with 95% confidence intervals for selected results |
 | `sovereign_spreads/` | The data pipeline, regression models, and result formatting |
 | `inputs/` | Source data snapshots, including the four-country daily FX input and the VIX Excel workbook |
 | `inputs/nbp/` | Annual Polish FX source files from 2007 to 2024. The pipeline reads the CSV versions. |
