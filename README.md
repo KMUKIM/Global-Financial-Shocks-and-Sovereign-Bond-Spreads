@@ -7,7 +7,7 @@ This project examines how sovereign bond spreads move with global financial cond
 - **Second major** · Department of AI, Big Data & Management
 - **Faculty advisor** · Junyoung Lee, Assistant Professor, Department of Commerce and Finance, Kookmin University
 - **Project period** · September–December 2025
-- **FINAL-reports** · [FINAL-Reports Global-Financial-Shocks-and-Sovereign-Bond-Spreads](https://drive.google.com/file/d/1ExPXc2akUSD0dnTybhAtaBukP4PXF5XD/view?usp=sharing)
+- **FINAL-reports** · [FINAL-Reports Global-Financial-Shocks-and-Sovereign-Bond-Spreads](https://drive.google.com/file/d/1iyW_M1VDfgnZV_yOH4cf1ZrexYC1e-Kt/view?usp=sharing)
 ## Main results
 
 | Model | Main estimate | Result |
