@@ -74,10 +74,32 @@ The principal export is [FINAL_PANEL_DATA.csv](outputs/FINAL_PANEL_DATA.csv). It
 
 ## Data sources
 
-| Provider | Variables and source pages |
+| Input under `inputs/` | Original source and series |
 | --- | --- |
-| Federal Reserve Bank of St. Louis (FRED) | Sovereign yields, [Federal Reserve total assets](https://fred.stlouisfed.org/series/WALCL), [Brent crude](https://fred.stlouisfed.org/series/DCOILBRENTEU), [VIX](https://fred.stlouisfed.org/series/VIXCLS), reserves, three-month yields, and daily exchange rates |
-| Narodowy Bank Polski | [Table A daily exchange rate archives](https://nbp.pl/en/statistic-and-financial-reporting/rates/archive-table-a-csv-xls/) |
-| International Monetary Fund | [Balance of Payments](https://data.imf.org/en/Data-Explorer?datasetUrn=IMF.STA:BOP(21.0.0)), [Consumer Price Index](https://data.imf.org/en/Data-Explorer?datasetUrn=IMF.STA:CPI(5.0.0)), and the World Economic Outlook database |
-| OECD | Real GDP growth and the [current account balance](https://www.oecd.org/en/data/indicators/current-account-balance.html) |
-| World Bank | Political stability and [nonperforming loans](https://databank.worldbank.org/reports.aspx?source=2&series=FB.AST.NPER.ZS&country=) |
+| `X_FedAssets_M_RAW.csv` | Board of Governors of the Federal Reserve System, total assets, via FRED ([WALCL](https://fred.stlouisfed.org/series/WALCL)) |
+| `X_Oil_M_RAW.csv` | U.S. Energy Information Administration, Brent crude oil spot price, via FRED ([DCOILBRENTEU](https://fred.stlouisfed.org/series/DCOILBRENTEU)) |
+| `X_VIX_M_RAW.xlsx` | Chicago Board Options Exchange, CBOE Volatility Index, via FRED ([VIXCLS](https://fred.stlouisfed.org/series/VIXCLS)) |
+| `Daily_FX_Rates_4_Countries.csv` | Board of Governors, H.10 daily spot exchange rates, via FRED ([KRW](https://fred.stlouisfed.org/series/DEXKOUS), [JPY](https://fred.stlouisfed.org/series/DEXJPUS), [ZAR](https://fred.stlouisfed.org/series/DEXSFUS), [GBP](https://fred.stlouisfed.org/series/DEXUSUK)) |
+| `nbp/archiwum_tab_a_*` | Narodowy Bank Polski (NBP), average exchange rates, [Table A CSV and XLS archives](https://nbp.pl/statystyka-i-sprawozdawczosc/kursy/archiwum-tabela-a-csv-xls/), 2007–2024 |
+| `Y_Spreads_M_RAW.csv`, `Z_3MRate_M_RAW.csv`, `Z_Forex_M_RAW.csv` | Country-column extracts recorded as coming from [FRED](https://fred.stlouisfed.org/). The project notes give [DGS3MO](https://fred.stlouisfed.org/series/DGS3MO) for the U.S. three-month rate and IMF [TRESEGJPM052N](https://fred.stlouisfed.org/series/TRESEGJPM052N) for Japanese reserves as references. The complete country-to-series mapping was not retained. |
+| `Z_CapitalFlow_Q_RAW.csv` | International Monetary Fund, [Balance of Payments](https://data.imf.org/Datasets/BOP), portfolio investment in debt securities, net incurrence of liabilities |
+| `Z_CPI_M_RAW.csv` | International Monetary Fund, [Consumer Price Index](https://data.imf.org/Datasets/CPI) |
+| `Z_Debt_A_RAW.csv` | International Monetary Fund, [World Economic Outlook](https://www.imf.org/en/publications/weo/weo-database/disclaimer), general government gross debt as a share of GDP (`GGXWDG_NGDP`). The release vintage was not retained. |
+| `Z_GDP_Q_RAW.csv`, `Z_CurrentAccount_Q_RAW.csv` | OECD, [Quarterly real GDP growth](https://www.oecd.org/en/data/indicators/real-gross-domestic-product-gdp.html) (dataflow `DSD_NAMAIN1@DF_QNA_EXPENDITURE_GROWTH_OECD`, v1.1) and [Current account balance](https://www.oecd.org/en/data/indicators/current-account-balance.html) |
+| `Z_PoliticalRisk_A_RAW.csv` | World Bank, [Worldwide Governance Indicators](https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators), Political Stability and Absence of Violence/Terrorism estimate (`PV.EST`) |
+| `Z_NPL_A_RAW.csv` | World Bank, [World Development Indicators](https://data.worldbank.org/indicator/FB.AST.NPER.ZS), bank nonperforming loans to total gross loans (`FB.AST.NPER.ZS`). Original data provider is the IMF's Financial Soundness Indicators. |
+
+### Data licensing and reuse
+
+The source-specific terms apply to third-party data in `inputs/` and to source data carried into the exports in `outputs/`. The exports are research adaptations. They include quarterly alignment, annual-to-quarterly filling or interpolation where specified, calculated spreads and exchange rate volatility, and model interaction terms. Cite the original providers and identify the transformations when sharing these exports.
+
+| Provider | Reuse terms |
+| --- | --- |
+| **FRED and original providers** | Cite the originating provider and acknowledge FRED. FRED lists `WALCL`, `DCOILBRENTEU`, `DGS3MO`, and the four H.10 FX series above as public domain with attribution requested. Check each original series for the additional yield and reserve extracts before reusing or redistributing them. [FRED data copyright and terms](https://fred.stlouisfed.org/legal/), [EIA reuse policy](https://www.eia.gov/about/copyrights_reuse.php) |
+| **Cboe VIX via FRED** | FRED lists `VIXCLS` as copyrighted with citation required. Credit Chicago Board Options Exchange and FRED, and retain the notice © 2016 Chicago Board Options Exchange, Inc. Confirm the permitted scope with Cboe before reposting the underlying series as a dataset or using it commercially. [FRED series notes](https://fred.stlouisfed.org/series/VIXCLS), [Cboe terms](https://www.cboe.com/terms/) |
+| **Narodowy Bank Polski** | NBP's site terms allow personal or work-related copying and require acknowledgment with a link to NBP. An express permission for public redistribution of the original archive files was not identified in the cited terms. Confirm scope with NBP before mirroring the original CSV or XLS files. [NBP website terms, § 1(6–8)](https://static.nbp.pl/dokumenty/regulaminy/regulamin_nbppl.pdf) |
+| **International Monetary Fund** | The IMF's Data Usage terms for eligible statistical data require source attribution and disclosure of material transformations. The IMF directs users to request permission for commercial reuse. [IMF Copyright and Usage](https://www.imf.org/en/About/copyright-and-terms) |
+| **OECD** | The OECD's Data terms generally permit adaptation and redistribution, including commercial use, with attribution. Dataset-specific or third-party restrictions can apply. Preserve the attribution in any downstream license. [OECD Terms & Conditions, section 3](https://www.oecd.org/en/about/terms-conditions.html) |
+| **World Bank** | The WGI catalog and the WDI nonperforming-loan indicator page label their data [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the World Bank, the dataset, and the underlying provider where identified. The World Bank's data terms include additional conditions. [World Bank Summary Terms of Use](https://data.worldbank.org/summary-terms-of-use) |
+
+Source pages and terms reviewed on 23 December 2026.
